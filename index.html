@@ -464,4 +464,41 @@
         function resetProgress() {
             if (confirm('Точно сбросить весь прогресс? Это действие необратимо!')) {
                 currentUser.progress = { A1: { completedLessons: [], medals: [], testScores: [], errors: [], achievements: [], vocabulary: [] }, A2: { completedLessons: [], medals: [], testScores: [], errors: [], achievements: [], vocabulary: [] }, B1: { completedLessons: [], medals: [], testScores: [], errors: [], achievements: [], vocabulary: [] }, B2: { completedLessons: [], medals: [], testScores: [], errors: [], achievements: [], vocabulary: [] } };
-                update
+                updateUser(currentUser);
+                renderProfile(document.getElementById('app'));
+            }
+        }
+
+        // ========== ГЛОБАЛЬНЫЕ ФУНКЦИИ ==========
+        window.showScreen = showScreen;
+        window.handleLogin = handleLogin;
+        window.handleRegister = handleRegister;
+        window.selectAvatar = selectAvatar;
+        window.logout = logout;
+        window.openLesson = openLesson;
+        window.startLessonTasks = startLessonTasks;
+        window.handleFlashcard = handleFlashcard;
+        window.handleMultipleChoice = handleMultipleChoice;
+        window.handleTranslation = handleTranslation;
+        window.addWordToSentence = addWordToSentence;
+        window.clearSentence = clearSentence;
+        window.checkWordBank = checkWordBank;
+        window.startTest = startTest;
+        window.startOptionalTest = startOptionalTest;
+        window.handleTestChoice = handleTestChoice;
+        window.handleTestTranslation = handleTestTranslation;
+        window.addTestWordToSentence = addTestWordToSentence;
+        window.clearTestSentence = clearTestSentence;
+        window.checkTestWordBank = checkTestWordBank;
+        window.handleTestFlashcard = handleTestFlashcard;
+        window.closeModal = closeModal;
+        window.switchProfileTab = switchProfileTab;
+        window.resetProgress = resetProgress;
+
+        // ========== ИНИЦИАЛИЗАЦИЯ ==========
+        loadData();
+        showScreen('login');
+        document.getElementById('modal').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
+    </script>
+</body>
+</html>
